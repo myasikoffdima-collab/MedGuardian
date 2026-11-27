@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedGuardian — интегрированная информационная система управления здравоохранением.">
+  <title>MedGuardian — Интегрированная система управления здравоохранением</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MedGuardian — главная">
+      <span class="brand-mark">+</span>
+      <span>MedGuardian</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Главная</a>
+      <a href="#modules">Модули ИС</a>
+      <a href="#patients">Картотека пациентов</a>
+      <a href="#appointment">Запись на приём</a>
+      <a href="#alerts">Оповещения</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" aria-label="Уведомления" data-scroll="#alerts">🔔<span class="badge">3</span></button>
+      <button class="btn-small" data-scroll="#appointment">Запись</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">МЕДИЦИНСКАЯ ИНФОРМАЦИОННАЯ СИСТЕМА</span>
+        <h1>MedGuardian — интегрированная система управления здравоохранением</h1>
+        <p>Единая цифровая среда для ведения электронных медицинских карт, записи пациентов к специалистам, контроля назначений и мониторинга загруженности отделений.</p>
+        <div class="hero-buttons">
+          <a href="#appointment" class="btn-primary">Записать пациента</a>
+          <a href="#patients" class="btn-secondary">Реестр пациентов</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-light" id="modules">
+      <div class="container">
+        <div class="section-head">
+          <h2>Функциональные модули системы</h2>
+          <p>Основные подсистемы автоматизации лечебно-диагностического процесса</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">📋</div>
+            <h3>Электронная медкарта (ЭМК)</h3>
+            <p>Централизованное хранение анамнеза, результатов лабораторных исследований, диагнозов по МКБ-10 и истории обращений.</p>
+            <button class="btn-outline" data-demo="Открыт модуль: Электронная медицинская карта">Подробнее</button>
+          </article>
+          <article class="card">
+            <div class="card-icon">🩺</div>
+            <h3>Управление расписанием</h3>
+            <p>Координация графиков приёма врачей-специалистов, распределение кабинетов и автоматическое формирование талонов.</p>
+            <button class="btn-outline" data-demo="Открыт модуль: Расписание специалистов">Подробнее</button>
+          </article>
+          <article class="card">
+            <div class="card-icon">💊</div>
+            <h3>Контроль назначений и аптека</h3>
+            <p>Учёт медикаментозной терапии, проверка лекарственной совместимости и мониторинг остатков препаратов в отделениях.</p>
+            <button class="btn-outline" data-demo="Открыт модуль: Контроль назначений">Подробнее</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="patients">
+      <div class="container">
+        <div class="section-head">
+          <h2>Реестр пациентов</h2>
+          <p>Быстрый поиск по ФИО, номеру полиса ОМС или лечащему врачу</p>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="patientSearch" placeholder="Введите ФИО пациента, отделение или диагноз..." aria-label="Поиск пациентов">
+          <button class="btn-primary" id="clearSearch" type="button">Сбросить</button>
+        </div>
+        <div class="grid-3" id="patientsGrid">
+          <article class="patient-card" data-search="смирнов алексей викторович терапия гипертония 7812-4490">
+            <div class="patient-header">
+              <span class="status-tag status-active">На наблюдении</span>
+              <span class="policy-num">ОМС: 7812-4490</span>
+            </div>
+            <h3>Смирнов Алексей Викторович</h3>
+            <p><strong>Отделение:</strong> Терапевтическое</p>
+            <p><strong>Диагноз:</strong> Артериальная гипертензия I ст.</p>
+            <p><strong>Врач:</strong> Ковалёва Е.Н.</p>
+          </article>
+          <article class="patient-card" data-search="морозова елена сергеевна кардиология аритмия 7815-9021">
+            <div class="patient-header">
+              <span class="status-tag status-warning">Плановый осмотр</span>
+              <span class="policy-num">ОМС: 7815-9021</span>
+            </div>
+            <h3>Морозова Елена Сергеевна</h3>
+            <p><strong>Отделение:</strong> Кардиологическое</p>
+            <p><strong>Диагноз:</strong> Нарушение ритма сердца</p>
+            <p><strong>Врач:</strong> Соколов Д.А.</p>
+          </article>
+          <article class="patient-card" data-search="лебедев игорь павлович неврология остеохондроз 7819-3314">
+            <div class="patient-header">
+              <span class="status-tag status-done">Выписан</span>
+              <span class="policy-num">ОМС: 7819-3314</span>
+            </div>
+            <h3>Лебедев Игорь Павлович</h3>
+            <p><strong>Отделение:</strong> Неврологическое</p>
+            <p><strong>Диагноз:</strong> Дорсопатия шейного отдела</p>
+            <p><strong>Врач:</strong> Орлова М.В.</p>
+          </article>
+        </div>
+        <p class="empty-message hidden" id="noResultsMessage">По вашему запросу пациенты не найдены.</p>
+      </div>
+    </section>
+
+    <section class="section bg-light" id="appointment">
+      <div class="container">
+        <div class="form-box">
+          <h2>Запись пациента на приём</h2>
+          <p>Заполните данные для регистрации обращения в системе MedGuardian</p>
+          <form id="appointmentForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientName">ФИО пациента *</label>
+                <input type="text" id="patientName" name="patientName" placeholder="Иванов Иван Иванович" required>
+              </div>
+              <div class="form-group">
+                <label for="policyInput">Номер полиса ОМС *</label>
+                <input type="text" id="policyInput" name="policyInput" placeholder="7800-0000" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="departmentSelect">Специализация врача *</label>
+                <select id="departmentSelect" name="departmentSelect" required>
+                  <option value="">Выберите отделение</option>
+                  <option value="Терапия">Терапия</option>
+                  <option value="Кардиология">Кардиология</option>
+                  <option value="Неврология">Неврология</option>
+                  <option value="Диагностика">Функциональная диагностика</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="visitDate">Дата приёма *</label>
+                <input type="date" id="visitDate" name="visitDate" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Подтвердить запись</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="alerts">
+      <div class="container">
+        <div class="section-head alerts-head">
+          <div>
+            <h2>Системные оповещения</h2>
+            <p>Оперативные уведомления о результатах анализов и расписании</p>
+          </div>
+          <button class="btn-outline" id="markReadBtn" type="button">Отметить все как прочитанные</button>
+        </div>
+        <div class="alerts-list" id="alertsList">
+          <div class="alert-item unread">
+            <span class="dot"></span>
+            <div>
+              <strong>Лабораторная диагностика:</strong> Готовы результаты биохимического анализа крови (Пациент: Смирнов А.В.).
+            </div>
+            <span class="time">10 мин назад</span>
+          </div>
+          <div class="alert-item unread">
+            <span class="dot"></span>
+            <div>
+              <strong>Регистратура:</strong> Подтверждена запись на первичный приём в кардиологическое отделение.
+            </div>
+            <span class="time">1 час назад</span>
+          </div>
+          <div class="alert-item">
+            <span class="dot"></span>
+            <div>
+              <strong>Система безопасности:</strong> Плановое резервное копирование базы ЭМК успешно завершено.
+            </div>
+            <span class="time">Вчера</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 MedGuardian — Интегрированная система управления здравоохранением. Учебный проект по ПМ.06.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
